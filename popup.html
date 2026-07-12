@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="header">
+    <h1>Instagram Downloader</h1>
+    <div id="header-brand"><a href="https://www.aisloperator.com/" target="_blank">AI Sloperator</a></div>
+  </div>
+
+  <div id="state-not-instagram" class="state hidden">
+    <p>Navigate to an Instagram page to use this extension.</p>
+  </div>
+
+  <div id="state-scanning" class="state hidden">
+    <p>Scanning page for media&hellip;</p>
+    <div class="spinner"></div>
+  </div>
+
+  <div id="state-none-found" class="state hidden">
+    <p id="none-found-message">No media found on this page.</p>
+    <p class="hint">Try scrolling to load more content, then reopen this popup.</p>
+  </div>
+
+  <div id="state-results" class="state hidden">
+    <div id="controls-top">
+      <label>
+        <input type="checkbox" id="select-all" checked>
+        Select all
+      </label>
+      <span id="media-count"></span>
+    </div>
+    <ul id="media-list"></ul>
+    <div id="controls-bottom">
+      <button id="btn-download-selected">Download Selected</button>
+    </div>
+    <div id="download-status"></div>
+    <p id="thumbnail-note" class="hint hidden">
+      Note: Profile/explore pages show thumbnails, not full resolution. Open individual posts for full-res images.
+    </p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "manifest_version": 2,
+  "name": "Instagram Media Downloader",
+  "version": "1.0.0",
+  "description": "Download images and videos from the current Instagram page.",
+
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "webRequest",
+    "*://*.instagram.com/*",
+    "*://*.cdninstagram.com/*",
+    "*://*.fna.fbcdn.net/*"
+  ],
+
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+
+  "browser_action": {
+    "default_icon": {
+      "48": "icons/icon.svg"
+    },
+    "default_popup": "popup.html",
+    "default_title": "Instagram Media Downloader"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://*.instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
